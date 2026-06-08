@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>FB Resolver AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            background: #f3f6fb;
+            color: #172033;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1877f2, #0f2f68);
+            color: white;
+            padding: 45px 20px 75px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #dbeafe;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 20px auto 60px;
+            padding: 0 20px;
+        }
+
+       .search-box {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            padding: 18px;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        } 
+
+        form {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 1px solid #d6deeb;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1877f2;
+        }
+
+        button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            background: #1877f2;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f63d6;
+        }
+
+        .section-title {
+            margin: 38px 0 18px;
+            font-size: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 18px;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(23, 32, 51, 0.08);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f2ff;
+            color: #1877f2;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            margin: 0 0 14px;
+            font-size: 21px;
+            line-height: 1.5;
+        }
+
+        .summary {
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .link {
+            display: inline-block;
+            color: #1877f2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            form {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <h1>Facebook 連結解析器</h1>
+        <p>貼上 Facebook 貼文、影片或 Reel 連結，自動解析並產生摘要。</p>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <form action="/resolve" method="post">
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="請貼上 Facebook 連結..."
+                    required
+                >
+                <button type="submit" id="resolve-btn">
+                    開始解析
+                </button>
+            </form>
+        </div>
+
+        <h2 class="section-title">解析結果</h2>
+
+        {% for post in posts %}
+            <div class="card">
+                <span class="tag">{{ post.content_type }}</span>
+
+                <h3>{{ post.title }}</h3>
+
+                <div class="summary">
+                    {{ post.summary }}
+                </div>
+
+                <a class="link" href="{{ post.resolved_url }}" target="_blank">
+                    開啟原始連結
+                </a>
+            </div>
+        {% else %}
+            <div class="empty">
+                目前沒有解析結果，請先貼上一個 Facebook 連結。
+            </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        const form = document.querySelector("form");
+        const button = document.getElementById("resolve-btn");
+
+        form.addEventListener("submit", () => {
+            button.innerText = "解析中...";
+            button.disabled = true;
+        });
+    </script>
+</body>
+</html>
