@@ -4,4 +4,4 @@ jinja2
 python-multipart
 sqlalchemy
 playwright
-google-generativeai
+google-genai
