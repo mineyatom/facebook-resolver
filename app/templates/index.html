@@ -146,6 +146,26 @@
                 width: 100%;
             }
         }
+        .demo-links {
+             margin-top: 14px;
+             font-size: 14px;
+                color: #64748b;
+        }
+
+        .demo-links span {
+        margin-right: 8px;
+        }
+
+        .demo-links a {
+        color: #1877f2;
+        text-decoration: none;
+        margin-right: 14px;
+        font-weight: bold;
+        }
+
+        .demo-links a:hover {
+        text-decoration: underline;
+        }
     </style>
 </head>
 
@@ -168,6 +188,17 @@
                     開始解析
                 </button>
             </form>
+            <div class="demo-links">
+                <span>測試連結：</span>
+
+                <a href="#" onclick="fillUrl('https://www.facebook.com/YahooTWNews/posts/pfbid02CXP8rk3ZMhVkNjaHSSF3tVJ5KupvkT6gBxyD2sevZJPD2s9irbc3nAi3akfzZL6Sl?locale=zh_TW')">
+                    新聞貼文
+                </a>
+
+                 <a href="#" onclick="fillUrl('https://www.facebook.com/jerichowwfstar/posts/pfbid07Fp9EuCKDF3ZnMQdAxzNYGERCAuHtDxQ5RLQnGe864dg95Nj69UwnShMi2MRobJ5l?locale=zh_TW')">
+                    公開貼文
+                </a>
+            </div>
         </div>
 
         <h2 class="section-title">解析結果</h2>
@@ -202,5 +233,12 @@
             button.disabled = true;
         });
     </script>
+    <script>
+    function fillUrl(url) {
+        document.querySelector(
+            'input[name="url"]'
+        ).value = url;
+    }
+</script>
 </body>
 </html>
